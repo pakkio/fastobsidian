@@ -45,6 +45,7 @@ in CI on every push; on Linux it needs a desktop session (the D-Bus session bus 
 - **Notes** – rendered markdown (headings, lists, tasks, tables, code, callouts, highlights, tags), built-in **Mermaid** diagrams (flowchart, sequence, state, class, ER, pie, mindmap) and **LaTeX** math (`$…$` and `$$…$$` via native MathML), backlinks and outgoing links
 - **Slides** – present any note as a keyboard-navigated slide deck split on `---` (`slides` button or `Alt+P`), including images, Mermaid diagrams and LaTeX math
 - **Navigation** – both `[[wikilinks]]` (with `#headings`, `|display` text, and frontmatter `aliases` as link targets) and standard `[text](path/note.md)` links, relative or vault-root
+- **OneNote layout** – `OneNote` button or `Alt+L`: folders become coloured sections, notes become pages (A–Z or by date), pages open straight in the live editor and save themselves about a second after you type; Ctrl+E searches, right-click for page and section actions; the choice is remembered
 - **Focus mode** – Ctrl+F on a note hides the columns and goes full screen; press again (or Esc) to restore them
 - **Table of contents** – clickable per-note TOC that tracks your scroll position
 - **Theme** – glass-style UI with a light/dark toggle (follows the system by default, choice is remembered);

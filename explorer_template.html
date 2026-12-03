@@ -226,6 +226,61 @@ canvas{width:100%;height:100%;display:block;cursor:grab}
 @media(max-width:800px){#app{grid-template-columns:1fr}#side{position:fixed;inset:0 22% 0 0;z-index:5;display:none;box-shadow:var(--shadow)}#side.open{display:flex}#burger{display:inline-flex}.pad{padding:18px 16px 48px}.note h1{font-size:30px}.edsplit{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#ta{border-right:0;border-bottom:1px solid var(--line)}#gtools{right:auto}}
 .livewarn{margin:0 0 14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--dim)}
 
+/* OneNote layout (Alt+L): folders as sections, notes as pages, a purple title bar, pages open in the editor and save themselves */
+#onenav,#oneNb,#oqWrap,#onHead{display:none}
+#oneBtn{margin-left:auto}#oneBtn+#theme{margin-left:0}
+body.one{--acc:light-dark(#7719aa,#c79bf0);--grad:light-dark(#7719aa,#8f3ccc);--glow1:rgba(119,25,170,.16);--glow2:transparent;
+  --sheet:light-dark(#fff,#1f1f22);--canvas:light-dark(#f3f2f1,#151517);background:var(--canvas)}
+body.one #app{grid-template-columns:auto 1fr}
+body.one #side{display:none}
+body.one #onenav{display:grid;grid-template-columns:220px 260px;min-height:0;border-right:1px solid var(--line)}
+body.one nav{background:#7719aa;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px}
+body.one nav button{color:rgba(255,255,255,.86);border-radius:5px;padding:6px 12px}
+body.one nav button:hover{background:rgba(255,255,255,.16);color:#fff}
+body.one nav button.on{background:rgba(255,255,255,.22);color:#fff;border-color:transparent;box-shadow:none}
+body.one nav button.on svg{color:#fff}
+body.one #oneNb{display:inline-flex;font-weight:650;color:#fff;max-width:240px}
+#oneNb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#oneNb .logo{width:24px;height:24px;border-radius:5px;background:#fff;color:#7719aa;box-shadow:none;font-weight:800}
+body.one #oqWrap{display:block;flex:0 1 440px;margin:0 auto}body.one #oneBtn{margin-left:0}
+#oq{width:100%;padding:6px 12px;border:0;border-radius:5px;background:rgba(255,255,255,.22);color:#fff;font:inherit;outline:none}
+#oq::placeholder{color:rgba(255,255,255,.85)}#oq:focus{background:#fff;color:#242424}#oq:focus::placeholder{color:#605e5c}
+.one-col{display:flex;flex-direction:column;min-height:0}
+#oneSecs{background:var(--panel2)}#onePages{background:var(--sheet);border-left:1px solid var(--line)}
+.one-h{padding:12px 12px 6px;font-size:12px;font-weight:650;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;display:flex;gap:6px;align-items:center}
+.one-h span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.one-h select{background:transparent;border:0;color:var(--dim);font:inherit;text-transform:none;cursor:pointer}
+.one-list{overflow:auto;flex:1;padding-bottom:20px}
+.one-sec{display:flex;gap:8px;align-items:center;padding:7px 12px 7px calc(12px + var(--d) * 14px);cursor:pointer;border-left:4px solid var(--c);margin:1px 0;user-select:none}
+.one-sec:hover{background:var(--panel2)}
+.one-sec.on{background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:650}
+.one-sec .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.one-sec .k{color:var(--dim);font-size:12px;font-weight:400}
+.one-pg{display:block;padding:7px 12px;cursor:pointer;border-left:3px solid transparent;color:var(--fg);user-select:none}
+.one-pg:hover{background:var(--panel2);text-decoration:none}
+.one-pg.on{background:color-mix(in srgb,var(--acc) 14%,transparent);border-left-color:var(--acc);font-weight:650}
+.one-pg b{display:block;font-weight:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one-pg small{display:block;color:var(--dim);font-size:11.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one-add{background:transparent;border:0;color:var(--acc);font:inherit;font-weight:650;text-align:left;padding:9px 12px;cursor:pointer;border-top:1px solid var(--line)}
+.one-add:hover{background:var(--panel2)}
+.one-hint{padding:16px 14px;color:var(--dim)}
+.one-menu{position:fixed;z-index:30;background:var(--bgs);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:4px 0;min-width:180px}
+.one-menu div{padding:6px 14px;cursor:pointer}.one-menu div:hover{background:var(--panel2)}.one-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.one-menu .dng{color:#e5484d}
+body.one #v-note,body.one #ed{background:var(--sheet)}
+body.one .tb{background:var(--panel2);gap:2px;padding:5px 12px}
+body.one .tb button{background:transparent;border-color:transparent;border-radius:4px}
+body.one .tb button:hover{background:var(--panel2);border-color:var(--line);color:var(--fg)}
+body.one .edbar{padding:6px 16px;min-height:0}
+body.one #ed:not(.isnew) .edbar{display:none}
+body.one #onHead{display:block;padding:22px max(28px,calc(50% - 400px)) 0;background:var(--sheet)}
+#onTitle{font:300 30px/1.25 "Segoe UI Light","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0;padding-bottom:6px;border-bottom:1px solid var(--line);cursor:text}
+#onMeta{display:flex;gap:12px;align-items:center;color:var(--dim);font-size:12px;margin:6px 0 4px}
+#onMeta .sp{flex:1}#onMeta button{background:transparent;border:1px solid var(--line);border-radius:4px;color:var(--dim);font:inherit;padding:1px 9px;cursor:pointer}
+#onMeta button:hover{color:var(--acc);border-color:var(--acc)}
+body.one #live{padding-top:10px}
+body.focus #onenav{display:none}
+@media(max-width:800px){body.one #app{grid-template-columns:1fr}body.one #onenav{display:none;position:fixed;inset:46px 0 0 0;z-index:6;grid-template-columns:42% 58%}body.one #onenav.open{display:grid}body.one #oqWrap{flex:1;margin:0}}
+
 /* --theme: Obsidian's default palette at zero specificity, so the vault's theme (below) overrides any of it */
 :where(body.obs.theme-dark){--color-base-00:#1e1e1e;--color-base-10:#242424;--color-base-20:#262626;--color-base-25:#2a2a2a;
   --color-base-30:#363636;--color-base-35:#3f3f3f;--color-base-40:#555;--color-base-50:#666;--color-base-60:#999;--color-base-70:#b3b3b3;
@@ -257,12 +312,21 @@ body.obs{--bg:var(--background-primary);--bgs:var(--background-primary);--side:v
     </header>
     <div id="list"></div>
   </aside>
+  <div id="onenav">
+    <div class="one-col" id="oneSecs"><div class="one-h"><span id="oneSecH">Sections</span></div><div class="one-list" id="oneSecList"></div>
+      <button class="one-add" id="oneAddSec" style="display:none">+ Add section</button></div>
+    <div class="one-col" id="onePages"><div class="one-h"><span id="onePgH">Pages</span><select id="oneSort" title="Page order"><option value="name">A–Z</option><option value="mod">Modified</option></select></div>
+      <div class="one-list" id="onePgList"></div><button class="one-add" id="oneAddPg" style="display:none">+ Add page</button></div>
+  </div>
   <section id="main">
     <nav>
       <button id="burger">☰</button>
+      <button id="oneNb" title="Notebook"><span class="logo">N</span><span id="oneNbT">Notebook</span></button>
+      <div id="oqWrap"><input id="oq" type="search" placeholder="Search (Ctrl+E)" autocomplete="off"></div>
       <button data-v="index" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Index</button>
       <button data-v="graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7.5 8l3 8M16.5 10l-3 6"/></svg>Graph</button>
       <button data-v="note" id="tnote" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span id="tnoteT">Note</span></button>
+      <button id="oneBtn" title="OneNote layout: sections and pages (Alt+L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M13 9h5M13 13h5"/></svg><span>OneNote</span></button>
       <button id="theme" title="Toggle light / dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </nav>
     <div class="view active" id="v-index"><div class="pad" id="indexBody"></div></div>
@@ -284,6 +348,7 @@ body.obs{--bg:var(--background-primary);--bgs:var(--background-primary);--side:v
       <div class="edbar"><input id="edpath" placeholder="Folder/Note name"><span id="edmsg"></span>
         <button class="btn pri" id="edsave">Save (Ctrl+S)</button><button class="btn" id="edcancel">Cancel</button></div>
       <div class="tb" id="tb"></div>
+    <div id="onHead"><h1 id="onTitle" title="Click to rename"></h1><div id="onMeta"><span id="onDate"></span><span id="onSaved"></span><span class="sp"></span><button id="onRead" title="Reading view: backlinks, contents, slides">Read</button></div></div>
       <div class="edsplit"><textarea id="ta" spellcheck="false"></textarea><div id="pv" class="body"></div></div>
       <div id="live" class="body"></div><input type="file" id="imgpick" accept="image/*,video/*,audio/*,.pdf" multiple hidden>
     </div></div>
@@ -1393,7 +1458,9 @@ document.getElementById('v-note').addEventListener('scroll', spy);
 function route() {
   if (!notes) return;   // the data is still loading; boot routes when it arrives
   const h = location.hash.slice(1);
-  if (ED.dirty && !h.startsWith('e/') && h !== 'new' && !confirm('Discard unsaved changes?')) { location.hash = ED.hash; return; }
+  // the OneNote layout saves by itself: leaving a page writes it instead of asking
+  const autosaved = ED.dirty && ONE.on && !ED.isNew && ED.id !== decodeURIComponent(h.slice(2)) && ONE.failed !== ED.id && (oneFlush(), true);
+  if (ED.dirty && !autosaved && !h.startsWith('e/') && h !== 'new' && !confirm('Discard unsaved changes?')) { location.hash = ED.hash; return; }
   if (LIVE && (h.startsWith('e/') || h === 'new')) return openEditor(h === 'new' ? null : decodeURIComponent(h.slice(2)));
   ED.dirty = false;
   if (h.startsWith('n/')) showNote(decodeURIComponent(h.slice(2)));
@@ -2266,6 +2333,183 @@ if (LIVE) {
   document.addEventListener('keydown', e => { if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'd') { e.preventDefault(); openToday(); } });
 }
 
+/* ---------- OneNote layout: folders are sections, notes are pages; pages open in the editor and save themselves ---------- */
+const ONE = { on: false, sec: null, sort: 'name', q: '', hits: null, seq: 0, timer: 0, saving: false, failed: null };
+try { ONE.on = localStorage.getItem('fo-layout') === 'onenote'; ONE.sec = localStorage.getItem('fo-one-sec'); ONE.sort = localStorage.getItem('fo-one-sort') || 'name'; } catch (e) { /* storage unavailable */ }
+document.body.classList.toggle('one', ONE.on); $('#oneBtn').classList.toggle('on', ONE.on);
+const oneStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+const oneCmp = (a, b) => {                    // folders by path segments, so each folder is followed by its subfolders
+  const x = a.split('/'), y = b.split('/');
+  for (let i = 0; i < Math.min(x.length, y.length); i++) { const c = x[i].localeCompare(y[i]); if (c) return c; }
+  return x.length - y.length;
+};
+function oneFolders() {
+  const cnt = new Map();
+  for (const n of notes) {
+    cnt.set(n.folder, (cnt.get(n.folder) || 0) + 1);
+    for (let f = n.folder; f.includes('/');) { f = f.slice(0, f.lastIndexOf('/')); if (!cnt.has(f)) cnt.set(f, 0); }
+  }
+  return [...cnt.keys()].sort(oneCmp).map(f => ({ f, k: cnt.get(f) }));
+}
+const oneCur = () => { const h = location.hash.slice(1); return h.startsWith('e/') ? ED.id : h.startsWith('n/') ? curNote : null; };
+function onePages() {
+  const ps = notes.filter(n => n.folder === ONE.sec);
+  return ONE.sort === 'mod' ? ps.sort((a, b) => b.mtime - a.mtime) : ps.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+}
+function oneDraw() {
+  if (!ONE.on || !notes) return;
+  const fs = oneFolders();
+  if (ONE.sec == null || !fs.some(x => x.f === ONE.sec)) ONE.sec = (fs.find(x => x.k) || fs[0] || { f: '' }).f;
+  $('#oneNbT').textContent = D.vault; $('#oneSecH').textContent = D.vault;
+  const sl = $('#oneSecList'); sl.textContent = '';
+  for (const { f, k } of fs) {
+    const d = el('div', 'one-sec' + (f === ONE.sec ? ' on' : ''), `<span class="n">${esc(f ? f.split('/').pop() : '(top level)')}</span><span class="k">${k || ''}</span>`);
+    d.style.setProperty('--c', `hsl(${tagHue(f || D.vault)} 62% 55%)`); d.style.setProperty('--d', f ? f.split('/').length - 1 : 0);
+    d.title = f || D.vault; d.dataset.f = f; sl.appendChild(d);
+  }
+  const pl = $('#onePgList'); pl.textContent = '';
+  const cur = oneCur();
+  if (ONE.q) {
+    $('#onePgH').textContent = 'Search results';
+    const hs = ONE.hits || [];
+    if (!hs.length) pl.innerHTML = `<div class="one-hint">${ONE.hits ? 'No pages found' : 'Searching…'}</div>`;
+    for (const h of hs.slice(0, 300)) {
+      const n = byId.get(h.id); if (!n) continue;
+      const a = el('a', 'one-pg' + (n.id === cur ? ' on' : ''), `<b>${esc(n.title)}</b><small>${esc(h.snip || n.folder || D.vault)}</small>`);
+      a.dataset.id = n.id; pl.appendChild(a);
+    }
+  } else {
+    $('#onePgH').textContent = ONE.sec ? ONE.sec.split('/').pop() : 'Pages';
+    const ps = onePages();
+    if (!ps.length) pl.innerHTML = `<div class="one-hint">No pages in this section.${LIVE ? '<br>Click “Add page” to start.' : ''}</div>`;
+    for (const n of ps) {
+      const a = el('a', 'one-pg' + (n.id === cur ? ' on' : ''), `<b>${esc(n.title)}</b><small>${fmtDate(n.mtime)} · ${n.words} words</small>`);
+      a.dataset.id = n.id; pl.appendChild(a);
+    }
+  }
+  $('#oneSort').value = ONE.sort; $('#oneSort').style.visibility = ONE.q ? 'hidden' : '';
+  const on = pl.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function oneSetup(on) {
+  ONE.on = on; oneStore('fo-layout', on ? 'onenote' : 'classic');
+  document.body.classList.toggle('one', on); $('#oneBtn').classList.toggle('on', on);
+  if (on) { oneFollow(); oneDraw(); oneHead(); } else { $('#onenav').classList.remove('open'); refreshSide(); }
+}
+function oneFollow() {                         // the open page's section becomes the current one
+  const id = oneCur(), n = id && byId.get(id);
+  if (n && !ONE.q && n.folder !== ONE.sec) { ONE.sec = n.folder; oneStore('fo-one-sec', ONE.sec); }
+}
+function oneFlush() {                          // save the page being edited now (before leaving it)
+  if (!LIVE || !ED.dirty || ED.isNew || !ED.id || ONE.failed === ED.id || !$('#v-edit').classList.contains('active')) return ONE.saving || Promise.resolve();
+  const id = ED.id, raw = $('#ta').value, mt = ED.mtime, prev = ONE.saving;   // the text is taken now, saves run one after another
+  const p = (async () => {
+    await prev;
+    try {
+      const r = await api('PUT', '/api/note', { id, raw, mtime: ONE.last && ONE.last.id === id ? ONE.last.mtime : mt });
+      ONE.last = { id, mtime: r.mtime };
+      if (ED.id === id) { ED.mtime = r.mtime; if ($('#ta').value === raw) ED.dirty = false; $('#onSaved').textContent = 'saved'; }
+    } catch (e) { ONE.failed = id; msg(e.message, true); $('#onSaved').textContent = 'not saved: ' + e.message; }
+    finally { if (ONE.saving === p) ONE.saving = null; }
+  })();
+  return ONE.saving = p;                       // ED.dirty stays set until the save succeeds; a failed save stops autosave for the page
+}
+function oneOpen(id) {
+  oneFlush().then(() => { location.hash = LIVE ? 'e/' + encodeURIComponent(id) : noteHref(id).slice(1); $('#onenav').classList.remove('open'); });
+}
+function oneHead() {
+  const n = ED.id && byId.get(ED.id);
+  $('#ed').classList.toggle('isnew', !!ED.isNew);
+  $('#onTitle').textContent = n ? n.title : ED.isNew ? 'New page' : '';
+  const d = n ? new Date(n.mtime * 1000) : new Date();
+  $('#onDate').textContent = d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + '  ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  $('#onSaved').textContent = ''; $('#onRead').style.display = n ? '' : 'none';
+}
+function oneMenu(e, items) {
+  oneMenuClose(); const m = el('div', 'one-menu'); m.id = 'oneCtx';
+  for (const [label, fn, cls] of items) {
+    if (label === '-') { m.appendChild(el('hr')); continue; }
+    const d = el('div', cls || '', esc(label)); d.onclick = () => { oneMenuClose(); fn(); }; m.appendChild(d);
+  }
+  document.body.appendChild(m);
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.min(e.clientX, innerWidth - r.width - 6) + 'px'; m.style.top = Math.min(e.clientY, innerHeight - r.height - 6) + 'px';
+}
+const oneMenuClose = () => { const m = $('#oneCtx'); if (m) m.remove(); };
+addEventListener('click', e => { if (!e.target.closest('#oneCtx')) oneMenuClose(); });
+addEventListener('blur', oneMenuClose);
+async function oneAddPage(folder) {
+  const t = prompt('New page title:', 'Untitled page'); if (!t || !t.trim()) return;
+  const base = (folder ? folder + '/' : '') + t.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/\.md$/i, '');
+  let id = base; for (let i = 2; byId.has(id); i++) id = base + ' ' + i;
+  try { await oneFlush(); await api('POST', '/api/note', { id, raw: '' }); await reload(); ONE.sec = folder; oneStore('fo-one-sec', folder); oneOpen(id); }
+  catch (e) { alert(e.message); }
+}
+async function oneAddSection(parent) {
+  const t = prompt(parent ? `New section inside "${parent}":` : 'New section name:'); if (!t || !t.trim()) return;
+  const f = (parent ? parent + '/' : '') + t.trim().replace(/[\\:*?"<>|]/g, '-').replace(/^\/+|\/+$/g, '');
+  if (oneFolders().some(x => x.f.toLowerCase() === f.toLowerCase())) { ONE.sec = f; oneDraw(); return; }
+  try { await oneFlush(); await api('POST', '/api/note', { id: f + '/Untitled page', raw: '' }); await reload(); ONE.sec = f; oneStore('fo-one-sec', f); oneOpen(f + '/Untitled page'); }
+  catch (e) { alert(e.message); }
+}
+let oneSearchT;
+function oneSearch(q) {
+  ONE.q = q.trim(); clearTimeout(oneSearchT);
+  if (!ONE.q) { ONE.hits = null; oneDraw(); return; }
+  const lq = ONE.q.toLowerCase(), my = ++ONE.seq;
+  const local = notes.filter(n => n.title.toLowerCase().includes(lq) || n.tags.some(t => ('#' + t).toLowerCase().includes(lq)) || (hasContent(n) && n.content.toLowerCase().includes(lq)))
+    .sort((a, b) => a.title.localeCompare(b.title)).map(n => ({ id: n.id, snip: '' }));
+  ONE.hits = LIVE ? (local.length ? local : null) : local; oneDraw();
+  if (!LIVE) return;
+  oneSearchT = setTimeout(async () => {
+    let hits = []; try { hits = await api('GET', '/api/search?q=' + encodeURIComponent(ONE.q)); } catch (e) { /* keep the local hits */ }
+    if (my !== ONE.seq) return;
+    const seen = new Set(local.map(h => h.id)), snip = new Map(hits.map(h => [h.id, h.snippet]));
+    ONE.hits = local.map(h => ({ id: h.id, snip: snip.get(h.id) || '' })).concat(hits.filter(h => !seen.has(h.id)).map(h => ({ id: h.id, snip: h.snippet })));
+    oneDraw();
+  }, 160);
+}
+$('#oneSecList').addEventListener('click', e => {
+  const d = e.target.closest('.one-sec'); if (!d) return;
+  ONE.sec = d.dataset.f; oneStore('fo-one-sec', ONE.sec); ONE.q = ''; $('#oq').value = ''; oneDraw();
+  const first = onePages()[0]; if (first) oneOpen(first.id);
+});
+$('#oneSecList').addEventListener('contextmenu', e => {
+  const d = e.target.closest('.one-sec'); if (!d || !LIVE) return; e.preventDefault();
+  oneMenu(e, [['New page', () => oneAddPage(d.dataset.f)], ['New section inside', () => oneAddSection(d.dataset.f)]]);
+});
+$('#onePgList').addEventListener('click', e => { const a = e.target.closest('.one-pg'); if (a) { e.preventDefault(); oneOpen(a.dataset.id); } });
+$('#onePgList').addEventListener('contextmenu', e => {
+  const a = e.target.closest('.one-pg'); if (!a) return; e.preventDefault(); const id = a.dataset.id;
+  oneMenu(e, [['Open', () => oneOpen(id)], ['Reading view', () => { location.hash = noteHref(id).slice(1); }], ['Present as slides', () => openSlides(id)]]
+    .concat(LIVE ? [['-'], ['New page', () => oneAddPage(byId.get(id).folder)], ['Rename…', () => renameNote(id)], ['-'], ['Delete page', () => deleteNote(id), 'dng']] : []));
+});
+$('#oneSort').onchange = () => { ONE.sort = $('#oneSort').value; oneStore('fo-one-sort', ONE.sort); oneDraw(); };
+$('#oq').addEventListener('input', e => oneSearch(e.target.value));
+$('#oq').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('#oq').value = ''; oneSearch(''); $('#oq').blur(); }
+  else if (e.key === 'Enter') { const a = $('#onePgList .one-pg'); if (a) oneOpen(a.dataset.id); }
+});
+$('#oneNb').onclick = e => {
+  e.stopPropagation(); const r = $('#oneNb').getBoundingClientRect();
+  oneMenu({ clientX: r.left, clientY: r.bottom + 4 }, [['✓ ' + D.vault, () => {}]].concat(LIVE ? [['Open another notebook (vault)…', changeVault]] : [], [['-'], ['Classic layout', () => oneSetup(false)]]));
+};
+$('#oneBtn').onclick = () => oneSetup(!ONE.on);
+$('#onTitle').onclick = () => { if (LIVE && ED.id && !ED.isNew) oneFlush().then(() => renameNote(ED.id)); };
+$('#onRead').onclick = () => oneFlush().then(() => { if (!ED.dirty) location.hash = noteHref(ED.id).slice(1); });
+if (LIVE) { $('#oneAddPg').style.display = ''; $('#oneAddSec').style.display = ''; $('#oneAddPg').onclick = () => oneAddPage(ONE.sec); $('#oneAddSec').onclick = () => oneAddSection(''); }
+document.addEventListener('keydown', e => {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'l') { e.preventDefault(); oneSetup(!ONE.on); }
+  else if (ONE.on && (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); $('#oq').focus(); $('#oq').select(); }
+});
+$('#burger').addEventListener('click', e => { if (ONE.on) { e.stopImmediatePropagation(); $('#onenav').classList.toggle('open'); } }, true);
+window.addEventListener('hashchange', () => { if (!ONE.on) return; oneFollow(); oneDraw(); });
+{
+  const r0 = reload; reload = async () => { await r0(); oneDraw(); };
+  const o0 = openEditor; openEditor = async id => { ONE.failed = null; ONE.last = null; await o0(id); oneHead(); };
+}
+setInterval(() => { if (ONE.on) oneFlush(); }, 1000);   // OneNote has no Save button: edits are written about a second later
+window.addEventListener('beforeunload', () => { if (ONE.on) oneFlush(); });
+
 /* ---------- slides: Obsidian-style deck split on `---` ---------- */
 const SL = { open: false, id: null, slides: [], i: 0 };
 function splitSlides(src) {
@@ -2425,6 +2669,7 @@ BOOT.then(d => {
   $('#vname').textContent = D.vault;
   document.title = D.vault + ' · Vault Explorer';
   drawLegend(); refreshSide(); renderIndex(); route();
+  if (ONE.on) oneSetup(true);
 }).catch(e => {
   document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">Could not load the vault: ' + esc(e.message) + '</p>');
 }).finally(() => {
