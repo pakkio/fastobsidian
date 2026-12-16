@@ -237,6 +237,10 @@ body.one #onenav{display:grid;grid-template-columns:220px 260px;min-height:0;bor
 body.one.one-3 #onenav{grid-template-columns:185px 195px 230px}
 body.one.one-4 #onenav{grid-template-columns:155px 160px 165px 200px}
 body.one.one-3 #oneGroups,body.one.one-4 #oneGroups,body.one.one-4 #oneSubs{display:flex}
+body.one.one-skip-sub #oneSubs,body.one.one-skip-sec #oneSecs{display:none}
+body.one.one-3.one-skip-sec #onenav{grid-template-columns:185px 260px}
+body.one.one-4.one-skip-sec:not(.one-skip-sub) #onenav{grid-template-columns:155px 175px 240px}
+body.one.one-4.one-skip-sub.one-skip-sec #onenav{grid-template-columns:185px 260px}
 body.one nav{background:#7719aa;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px}
 body.one nav button{color:rgba(255,255,255,.86);border-radius:5px;padding:6px 12px}
 body.one nav button:hover{background:rgba(255,255,255,.16);color:#fff}
@@ -288,7 +292,7 @@ body.one #onHead{display:block;padding:22px max(28px,calc(50% - 400px)) 0;backgr
 #onMeta button:hover{color:var(--acc);border-color:var(--acc)}
 body.one #live{padding-top:10px}
 body.focus #onenav{display:none}
-@media(max-width:800px){body.one #app{grid-template-columns:1fr}body.one #onenav{display:none;position:fixed;inset:46px 0 0 0;z-index:6;grid-template-columns:42% 58%}body.one.one-3 #onenav{grid-template-columns:30% 34% 36%}body.one.one-4 #onenav{grid-template-columns:23% 24% 25% 28%}body.one #onenav.open{display:grid}body.one #oqWrap{flex:1;margin:0}}
+@media(max-width:800px){body.one #app{grid-template-columns:1fr}body.one #onenav{display:none;position:fixed;inset:46px 0 0 0;z-index:6;grid-template-columns:42% 58%}body.one.one-3 #onenav{grid-template-columns:30% 34% 36%}body.one.one-4 #onenav{grid-template-columns:23% 24% 25% 28%}body.one.one-3.one-skip-sec #onenav,body.one.one-4.one-skip-sub.one-skip-sec #onenav{grid-template-columns:42% 58%}body.one.one-4.one-skip-sec:not(.one-skip-sub) #onenav{grid-template-columns:30% 34% 36%}body.one #onenav.open{display:grid}body.one #oqWrap{flex:1;margin:0}}
 
 /* --theme: Obsidian's default palette at zero specificity, so the vault's theme (below) overrides any of it */
 :where(body.obs.theme-dark){--color-base-00:#1e1e1e;--color-base-10:#242424;--color-base-20:#262626;--color-base-25:#2a2a2a;
@@ -2419,10 +2423,13 @@ function oneDraw() {
   document.body.classList.toggle('one-3', ONE.lvls === 3);
   document.body.classList.toggle('one-4', ONE.lvls === 4);
   $('#oneNbT').textContent = D.vault;
-  let secs = fs, secParent = '';
+  let secs = fs, secParent = '', skipSub = false, skipSec = false;
   if (ONE.lvls >= 3) {
     const gs = oneGroups(fs);
-    if (ONE.grp == null || !gs.some(x => x.g === ONE.grp)) ONE.grp = (gs.find(x => x.g && x.k) || gs.find(x => x.k) || gs[0] || { g: '' }).g;
+    if (ONE.grp == null || !gs.some(x => x.g === ONE.grp)) {
+      const deep = ONE.lvls === 4 ? gs.find(x => x.g && fs.some(y => y.f.startsWith(x.g + '/') && y.f.split('/').length >= 3)) : gs.find(x => x.g && fs.some(y => y.f.startsWith(x.g + '/')));
+      ONE.grp = (deep || gs.find(x => x.g && x.k) || gs.find(x => x.k) || gs[0] || { g: '' }).g;
+    }
     $('#oneGrpH').textContent = 'Topics'; $('#oneGrpH').title = D.vault;
     const gl = $('#oneGrpList'); gl.textContent = '';
     for (const { g, k } of gs) {
@@ -2436,6 +2443,7 @@ function oneDraw() {
       $('#oneSubH').textContent = 'Subtopics'; $('#oneSubH').title = ONE.grp || D.vault;
       const ubl = $('#oneSubList'); ubl.textContent = '';
       const hasSubChildren = ONE.grp && subList.some(x => x.s.startsWith(ONE.grp + '/'));
+      skipSub = !hasSubChildren && subList.length <= 1;
       for (const { s, k } of subList) {
         const lbl = !s ? '(top level)' : (s === ONE.grp && hasSubChildren) ? '(General)' : s.split('/').pop();
         const d = el('div', 'one-sub' + (s === ONE.sub ? ' on' : ''), `<span class="dot"></span><span class="n">${esc(lbl)}</span><span class="k">${k || ''}</span>`);
@@ -2444,15 +2452,19 @@ function oneDraw() {
       }
       secs = oneSubSecs(fs, ONE.sub);
       secParent = ONE.sub;
+      skipSec = !secs.some(x => secParent && x.f.startsWith(secParent + '/')) && secs.length <= 1;
       $('#oneSecH').textContent = 'Sections'; $('#oneSecH').title = ONE.sub || D.vault;
     } else {
       secs = oneGroupSecs(fs, ONE.grp);
       secParent = ONE.grp;
+      skipSec = !secs.some(x => secParent && x.f.startsWith(secParent + '/')) && secs.length <= 1;
       $('#oneSecH').textContent = 'Sections'; $('#oneSecH').title = ONE.grp || D.vault;
     }
   } else {
     $('#oneSecH').textContent = D.vault; $('#oneSecH').title = D.vault;
   }
+  document.body.classList.toggle('one-skip-sub', skipSub);
+  document.body.classList.toggle('one-skip-sec', skipSec);
   if (ONE.sec == null || !secs.some(x => x.f === ONE.sec)) ONE.sec = (secs.find(x => x.k) || secs[0] || { f: '' }).f;
   const sl = $('#oneSecList'); sl.textContent = '';
   const hasSecSubs = ONE.lvls >= 3 && secParent && secs.some(x => x.f.startsWith(secParent + '/'));
@@ -2490,7 +2502,7 @@ function oneDraw() {
 function oneSetup(on) {
   ONE.on = on; oneStore('fo-layout', on ? 'onenote' : 'classic');
   document.body.classList.toggle('one', on); $('#oneBtn').classList.toggle('on', on);
-  if (on) { oneFollow(); oneDraw(); oneHead(); } else { document.body.classList.remove('one-3', 'one-4'); $('#onenav').classList.remove('open'); refreshSide(); }
+  if (on) { oneFollow(); oneDraw(); oneHead(); } else { document.body.classList.remove('one-3', 'one-4', 'one-skip-sub', 'one-skip-sec'); $('#onenav').classList.remove('open'); refreshSide(); }
 }
 function oneFollow() {                         // the open page's topic, subtopic and section become the current ones
   const id = oneCur(), n = id && byId.get(id);

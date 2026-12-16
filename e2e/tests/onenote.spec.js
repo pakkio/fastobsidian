@@ -138,6 +138,12 @@ test('4-level folders show Topic -> Subtopic -> Section -> Page columns', async 
     created.push('Math/Probability/General/Untitled page');
     await expect(subs.filter({ hasText: 'Probability' })).toBeVisible();
     await expect(page).toHaveURL(/#e\/Math(%2F|\/)Probability(%2F|\/)General(%2F|\/)Untitled(%20| )page$/);
+
+    // Shallow topics hide redundant single-repeat Subtopics/Sections columns
+    await page.locator('#oneGrpList .one-grp', { hasText: 'Projects' }).click();
+    await expect(page.locator('#oneSubs')).toBeHidden();
+    await expect(page.locator('#oneSecs')).toBeHidden();
+    await expect(page.locator('#onePgList .one-pg')).toContainText(['Graph Explorer', 'Roadmap']);
   } finally {
     for (const id of created) await api(request, 'DELETE', '/api/note?id=' + encodeURIComponent(id));
   }
