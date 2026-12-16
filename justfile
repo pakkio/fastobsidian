@@ -6,6 +6,10 @@ vault := "Z:/obsidian"
 run:
     cargo run --release -- "{{vault}}"
 
+# Open the 4-level educational sample vault
+run-edu:
+    cargo run --release -- sample-vault-edu
+
 # Build the release binary (target/release/fastobsidian.exe)
 build:
     cargo build --release

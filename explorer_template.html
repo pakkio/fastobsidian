@@ -226,14 +226,17 @@ canvas{width:100%;height:100%;display:block;cursor:grab}
 @media(max-width:800px){#app{grid-template-columns:1fr}#side{position:fixed;inset:0 22% 0 0;z-index:5;display:none;box-shadow:var(--shadow)}#side.open{display:flex}#burger{display:inline-flex}.pad{padding:18px 16px 48px}.note h1{font-size:30px}.edsplit{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#ta{border-right:0;border-bottom:1px solid var(--line)}#gtools{right:auto}}
 .livewarn{margin:0 0 14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--dim)}
 
-/* OneNote layout (Alt+L): folders as sections, notes as pages, a purple title bar, pages open in the editor and save themselves */
-#onenav,#oneNb,#oqWrap,#onHead{display:none}
+/* OneNote layout (Alt+L): Topic -> Subtopic -> Section -> Page (adapts to 2, 3, or 4 columns based on folder depth); pages auto-save */
+#onenav,#oneNb,#oqWrap,#onHead,#oneGroups,#oneSubs{display:none}
 #oneBtn{margin-left:auto}#oneBtn+#theme{margin-left:0}
 body.one{--acc:light-dark(#7719aa,#c79bf0);--grad:light-dark(#7719aa,#8f3ccc);--glow1:rgba(119,25,170,.16);--glow2:transparent;
   --sheet:light-dark(#fff,#1f1f22);--canvas:light-dark(#f3f2f1,#151517);background:var(--canvas)}
 body.one #app{grid-template-columns:auto 1fr}
 body.one #side{display:none}
 body.one #onenav{display:grid;grid-template-columns:220px 260px;min-height:0;border-right:1px solid var(--line)}
+body.one.one-3 #onenav{grid-template-columns:185px 195px 230px}
+body.one.one-4 #onenav{grid-template-columns:155px 160px 165px 200px}
+body.one.one-3 #oneGroups,body.one.one-4 #oneGroups,body.one.one-4 #oneSubs{display:flex}
 body.one nav{background:#7719aa;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px}
 body.one nav button{color:rgba(255,255,255,.86);border-radius:5px;padding:6px 12px}
 body.one nav button:hover{background:rgba(255,255,255,.16);color:#fff}
@@ -246,11 +249,17 @@ body.one #oqWrap{display:block;flex:0 1 440px;margin:0 auto}body.one #oneBtn{mar
 #oq{width:100%;padding:6px 12px;border:0;border-radius:5px;background:rgba(255,255,255,.22);color:#fff;font:inherit;outline:none}
 #oq::placeholder{color:rgba(255,255,255,.85)}#oq:focus{background:#fff;color:#242424}#oq:focus::placeholder{color:#605e5c}
 .one-col{display:flex;flex-direction:column;min-height:0}
-#oneSecs{background:var(--panel2)}#onePages{background:var(--sheet);border-left:1px solid var(--line)}
+#oneGroups{background:color-mix(in srgb,var(--canvas) 78%,var(--line))}#oneSubs{background:var(--canvas);border-left:1px solid var(--line)}#oneSecs{background:var(--panel2)}body.one.one-3 #oneSecs,body.one.one-4 #oneSecs{border-left:1px solid var(--line)}#onePages{background:var(--sheet);border-left:1px solid var(--line)}
 .one-h{padding:12px 12px 6px;font-size:12px;font-weight:650;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;display:flex;gap:6px;align-items:center}
 .one-h span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .one-h select{background:transparent;border:0;color:var(--dim);font:inherit;text-transform:none;cursor:pointer}
 .one-list{overflow:auto;flex:1;padding-bottom:20px}
+.one-grp,.one-sub{display:flex;gap:8px;align-items:center;padding:8px 12px;cursor:pointer;border-left:3px solid transparent;margin:1px 0;user-select:none}
+.one-grp:hover,.one-sub:hover{background:var(--panel2)}
+.one-grp.on,.one-sub.on{background:color-mix(in srgb,var(--c) 16%,transparent);border-left-color:var(--c);font-weight:650}
+.one-grp .dot,.one-sub .dot{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.one-sub .dot{width:6px;height:6px;border-radius:50%}
+.one-grp .n,.one-sub .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.one-grp .k,.one-sub .k{color:var(--dim);font-size:12px;font-weight:400}
 .one-sec{display:flex;gap:8px;align-items:center;padding:7px 12px 7px calc(12px + var(--d) * 14px);cursor:pointer;border-left:4px solid var(--c);margin:1px 0;user-select:none}
 .one-sec:hover{background:var(--panel2)}
 .one-sec.on{background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:650}
@@ -279,7 +288,7 @@ body.one #onHead{display:block;padding:22px max(28px,calc(50% - 400px)) 0;backgr
 #onMeta button:hover{color:var(--acc);border-color:var(--acc)}
 body.one #live{padding-top:10px}
 body.focus #onenav{display:none}
-@media(max-width:800px){body.one #app{grid-template-columns:1fr}body.one #onenav{display:none;position:fixed;inset:46px 0 0 0;z-index:6;grid-template-columns:42% 58%}body.one #onenav.open{display:grid}body.one #oqWrap{flex:1;margin:0}}
+@media(max-width:800px){body.one #app{grid-template-columns:1fr}body.one #onenav{display:none;position:fixed;inset:46px 0 0 0;z-index:6;grid-template-columns:42% 58%}body.one.one-3 #onenav{grid-template-columns:30% 34% 36%}body.one.one-4 #onenav{grid-template-columns:23% 24% 25% 28%}body.one #onenav.open{display:grid}body.one #oqWrap{flex:1;margin:0}}
 
 /* --theme: Obsidian's default palette at zero specificity, so the vault's theme (below) overrides any of it */
 :where(body.obs.theme-dark){--color-base-00:#1e1e1e;--color-base-10:#242424;--color-base-20:#262626;--color-base-25:#2a2a2a;
@@ -313,6 +322,10 @@ body.obs{--bg:var(--background-primary);--bgs:var(--background-primary);--side:v
     <div id="list"></div>
   </aside>
   <div id="onenav">
+    <div class="one-col" id="oneGroups"><div class="one-h"><span id="oneGrpH">Topics</span></div><div class="one-list" id="oneGrpList"></div>
+      <button class="one-add" id="oneAddGrp" style="display:none">+ Add topic</button></div>
+    <div class="one-col" id="oneSubs"><div class="one-h"><span id="oneSubH">Subtopics</span></div><div class="one-list" id="oneSubList"></div>
+      <button class="one-add" id="oneAddSub" style="display:none">+ Add subtopic</button></div>
     <div class="one-col" id="oneSecs"><div class="one-h"><span id="oneSecH">Sections</span></div><div class="one-list" id="oneSecList"></div>
       <button class="one-add" id="oneAddSec" style="display:none">+ Add section</button></div>
     <div class="one-col" id="onePages"><div class="one-h"><span id="onePgH">Pages</span><select id="oneSort" title="Page order"><option value="name">A–Z</option><option value="mod">Modified</option></select></div>
@@ -2333,11 +2346,13 @@ if (LIVE) {
   document.addEventListener('keydown', e => { if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'd') { e.preventDefault(); openToday(); } });
 }
 
-/* ---------- OneNote layout: folders are sections, notes are pages; pages open in the editor and save themselves ---------- */
-const ONE = { on: false, sec: null, sort: 'name', q: '', hits: null, seq: 0, timer: 0, saving: false, failed: null };
-try { ONE.on = localStorage.getItem('fo-layout') === 'onenote'; ONE.sec = localStorage.getItem('fo-one-sec'); ONE.sort = localStorage.getItem('fo-one-sort') || 'name'; } catch (e) { /* storage unavailable */ }
+/* ---------- OneNote layout: Topic -> Subtopic -> Section -> Page (2, 3, or 4 columns depending on folder depth); pages auto-save ---------- */
+const ONE = { on: false, lvls: 2, grp: null, sub: null, sec: null, sort: 'name', q: '', hits: null, seq: 0, timer: 0, saving: false, failed: null };
+try { ONE.on = localStorage.getItem('fo-layout') === 'onenote'; ONE.grp = localStorage.getItem('fo-one-grp'); ONE.sub = localStorage.getItem('fo-one-sub'); ONE.sec = localStorage.getItem('fo-one-sec'); ONE.sort = localStorage.getItem('fo-one-sort') || 'name'; } catch (e) { /* storage unavailable */ }
 document.body.classList.toggle('one', ONE.on); $('#oneBtn').classList.toggle('on', ONE.on);
 const oneStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+const oneSeg = (f, n) => !f ? '' : f.split('/').slice(0, n).join('/');
+const oneTop = f => oneSeg(f, 1);
 const oneCmp = (a, b) => {                    // folders by path segments, so each folder is followed by its subfolders
   const x = a.split('/'), y = b.split('/');
   for (let i = 0; i < Math.min(x.length, y.length); i++) { const c = x[i].localeCompare(y[i]); if (c) return c; }
@@ -2351,6 +2366,47 @@ function oneFolders() {
   }
   return [...cnt.keys()].sort(oneCmp).map(f => ({ f, k: cnt.get(f) }));
 }
+function oneDepth(fs) {
+  let max = 0;
+  for (const { f } of fs) if (f) max = Math.max(max, f.split('/').length);
+  return max >= 3 ? 4 : max === 2 ? 3 : 2;
+}
+function oneGroups(fs) {
+  const cnt = new Map();
+  for (const { f, k } of fs) {
+    const g = oneTop(f);
+    cnt.set(g, (cnt.get(g) || 0) + k);
+  }
+  return [...cnt.keys()].sort((a, b) => a.localeCompare(b)).map(g => ({ g, k: cnt.get(g) }));
+}
+function oneTopicSubs(fs, grp) {
+  if (!grp) return fs.filter(x => x.f === '').map(x => ({ s: '', k: x.k }));
+  const cnt = new Map();
+  let hasChild = false;
+  for (const { f, k } of fs) {
+    if (f !== grp && !f.startsWith(grp + '/')) continue;
+    const s = oneSeg(f, 2);
+    if (s !== grp) hasChild = true;
+    cnt.set(s, (cnt.get(s) || 0) + k);
+  }
+  if (hasChild && (cnt.get(grp) || 0) === 0) cnt.delete(grp);
+  return [...cnt.keys()].sort(oneCmp).map(s => ({ s, k: cnt.get(s) }));
+}
+function oneSubSecs(fs, sub) {
+  if (!sub) return fs.filter(x => x.f === '');
+  if (!sub.includes('/')) return fs.filter(x => x.f === sub);
+  const subs = fs.filter(x => x.f.startsWith(sub + '/'));
+  const direct = fs.find(x => x.f === sub);
+  if (!subs.length) return direct ? [direct] : [];
+  return (direct && direct.k > 0 ? [direct] : []).concat(subs);
+}
+function oneGroupSecs(fs, grp) {
+  if (!grp) return fs.filter(x => x.f === '');
+  const subs = fs.filter(x => x.f.startsWith(grp + '/'));
+  const direct = fs.find(x => x.f === grp);
+  if (!subs.length) return direct ? [direct] : [];
+  return (direct && direct.k > 0 ? [direct] : []).concat(subs);
+}
 const oneCur = () => { const h = location.hash.slice(1); return h.startsWith('e/') ? ED.id : h.startsWith('n/') ? curNote : null; };
 function onePages() {
   const ps = notes.filter(n => n.folder === ONE.sec);
@@ -2359,12 +2415,52 @@ function onePages() {
 function oneDraw() {
   if (!ONE.on || !notes) return;
   const fs = oneFolders();
-  if (ONE.sec == null || !fs.some(x => x.f === ONE.sec)) ONE.sec = (fs.find(x => x.k) || fs[0] || { f: '' }).f;
-  $('#oneNbT').textContent = D.vault; $('#oneSecH').textContent = D.vault;
+  ONE.lvls = oneDepth(fs);
+  document.body.classList.toggle('one-3', ONE.lvls === 3);
+  document.body.classList.toggle('one-4', ONE.lvls === 4);
+  $('#oneNbT').textContent = D.vault;
+  let secs = fs, secParent = '';
+  if (ONE.lvls >= 3) {
+    const gs = oneGroups(fs);
+    if (ONE.grp == null || !gs.some(x => x.g === ONE.grp)) ONE.grp = (gs.find(x => x.g && x.k) || gs.find(x => x.k) || gs[0] || { g: '' }).g;
+    $('#oneGrpH').textContent = 'Topics'; $('#oneGrpH').title = D.vault;
+    const gl = $('#oneGrpList'); gl.textContent = '';
+    for (const { g, k } of gs) {
+      const d = el('div', 'one-grp' + (g === ONE.grp ? ' on' : ''), `<span class="dot"></span><span class="n">${esc(g || '(top level)')}</span><span class="k">${k || ''}</span>`);
+      d.style.setProperty('--c', `hsl(${tagHue(g || D.vault)} 62% 52%)`);
+      d.title = g || D.vault; d.dataset.g = g; gl.appendChild(d);
+    }
+    if (ONE.lvls === 4) {
+      const subList = oneTopicSubs(fs, ONE.grp);
+      if (ONE.sub == null || !subList.some(x => x.s === ONE.sub)) ONE.sub = (subList.find(x => x.s !== ONE.grp && x.k) || subList.find(x => x.k) || subList[0] || { s: ONE.grp }).s;
+      $('#oneSubH').textContent = 'Subtopics'; $('#oneSubH').title = ONE.grp || D.vault;
+      const ubl = $('#oneSubList'); ubl.textContent = '';
+      const hasSubChildren = ONE.grp && subList.some(x => x.s.startsWith(ONE.grp + '/'));
+      for (const { s, k } of subList) {
+        const lbl = !s ? '(top level)' : (s === ONE.grp && hasSubChildren) ? '(General)' : s.split('/').pop();
+        const d = el('div', 'one-sub' + (s === ONE.sub ? ' on' : ''), `<span class="dot"></span><span class="n">${esc(lbl)}</span><span class="k">${k || ''}</span>`);
+        d.style.setProperty('--c', `hsl(${tagHue(s || D.vault)} 62% 52%)`);
+        d.title = s || D.vault; d.dataset.s = s; ubl.appendChild(d);
+      }
+      secs = oneSubSecs(fs, ONE.sub);
+      secParent = ONE.sub;
+      $('#oneSecH').textContent = 'Sections'; $('#oneSecH').title = ONE.sub || D.vault;
+    } else {
+      secs = oneGroupSecs(fs, ONE.grp);
+      secParent = ONE.grp;
+      $('#oneSecH').textContent = 'Sections'; $('#oneSecH').title = ONE.grp || D.vault;
+    }
+  } else {
+    $('#oneSecH').textContent = D.vault; $('#oneSecH').title = D.vault;
+  }
+  if (ONE.sec == null || !secs.some(x => x.f === ONE.sec)) ONE.sec = (secs.find(x => x.k) || secs[0] || { f: '' }).f;
   const sl = $('#oneSecList'); sl.textContent = '';
-  for (const { f, k } of fs) {
-    const d = el('div', 'one-sec' + (f === ONE.sec ? ' on' : ''), `<span class="n">${esc(f ? f.split('/').pop() : '(top level)')}</span><span class="k">${k || ''}</span>`);
-    d.style.setProperty('--c', `hsl(${tagHue(f || D.vault)} 62% 55%)`); d.style.setProperty('--d', f ? f.split('/').length - 1 : 0);
+  const hasSecSubs = ONE.lvls >= 3 && secParent && secs.some(x => x.f.startsWith(secParent + '/'));
+  for (const { f, k } of secs) {
+    const label = !f ? '(top level)' : (ONE.lvls >= 3 && f === secParent && (hasSecSubs || (ONE.lvls === 4 && f === ONE.grp && !f.includes('/')))) ? '(General)' : f.split('/').pop();
+    const depth = ONE.lvls === 4 ? (f ? Math.max(0, f.split('/').length - 3) : 0) : ONE.lvls === 3 ? (f ? Math.max(0, f.split('/').length - 2) : 0) : (f ? f.split('/').length - 1 : 0);
+    const d = el('div', 'one-sec' + (f === ONE.sec ? ' on' : ''), `<span class="n">${esc(label)}</span><span class="k">${k || ''}</span>`);
+    d.style.setProperty('--c', `hsl(${tagHue(f || D.vault)} 62% 55%)`); d.style.setProperty('--d', depth);
     d.title = f || D.vault; d.dataset.f = f; sl.appendChild(d);
   }
   const pl = $('#onePgList'); pl.textContent = '';
@@ -2379,7 +2475,8 @@ function oneDraw() {
       a.dataset.id = n.id; pl.appendChild(a);
     }
   } else {
-    $('#onePgH').textContent = ONE.sec ? ONE.sec.split('/').pop() : 'Pages';
+    const secLabel = !ONE.sec ? 'Pages' : (ONE.lvls >= 3 && ONE.sec === secParent && (hasSecSubs || (ONE.lvls === 4 && ONE.sec === ONE.grp && !ONE.sec.includes('/')))) ? 'General' : ONE.sec.split('/').pop();
+    $('#onePgH').textContent = secLabel;
     const ps = onePages();
     if (!ps.length) pl.innerHTML = `<div class="one-hint">No pages in this section.${LIVE ? '<br>Click “Add page” to start.' : ''}</div>`;
     for (const n of ps) {
@@ -2388,16 +2485,21 @@ function oneDraw() {
     }
   }
   $('#oneSort').value = ONE.sort; $('#oneSort').style.visibility = ONE.q ? 'hidden' : '';
-  const on = pl.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+  for (const l of [$('#oneGrpList'), $('#oneSubList'), sl, pl]) { const on = l && l.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' }); }
 }
 function oneSetup(on) {
   ONE.on = on; oneStore('fo-layout', on ? 'onenote' : 'classic');
   document.body.classList.toggle('one', on); $('#oneBtn').classList.toggle('on', on);
-  if (on) { oneFollow(); oneDraw(); oneHead(); } else { $('#onenav').classList.remove('open'); refreshSide(); }
+  if (on) { oneFollow(); oneDraw(); oneHead(); } else { document.body.classList.remove('one-3', 'one-4'); $('#onenav').classList.remove('open'); refreshSide(); }
 }
-function oneFollow() {                         // the open page's section becomes the current one
+function oneFollow() {                         // the open page's topic, subtopic and section become the current ones
   const id = oneCur(), n = id && byId.get(id);
-  if (n && !ONE.q && n.folder !== ONE.sec) { ONE.sec = n.folder; oneStore('fo-one-sec', ONE.sec); }
+  if (n && !ONE.q) {
+    const g = oneTop(n.folder), s = oneSeg(n.folder, 2);
+    if (g !== ONE.grp) { ONE.grp = g; oneStore('fo-one-grp', ONE.grp); }
+    if (s !== ONE.sub) { ONE.sub = s; oneStore('fo-one-sub', ONE.sub); }
+    if (n.folder !== ONE.sec) { ONE.sec = n.folder; oneStore('fo-one-sec', ONE.sec); }
+  }
 }
 function oneFlush() {                          // save the page being edited now (before leaving it)
   if (!LIVE || !ED.dirty || ED.isNew || !ED.id || ONE.failed === ED.id || !$('#v-edit').classList.contains('active')) return ONE.saving || Promise.resolve();
@@ -2441,20 +2543,40 @@ async function oneAddPage(folder) {
   const t = prompt('New page title:', 'Untitled page'); if (!t || !t.trim()) return;
   const base = (folder ? folder + '/' : '') + t.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/\.md$/i, '');
   let id = base; for (let i = 2; byId.has(id); i++) id = base + ' ' + i;
-  try { await oneFlush(); await api('POST', '/api/note', { id, raw: '' }); await reload(); ONE.sec = folder; oneStore('fo-one-sec', folder); oneOpen(id); }
+  try { await oneFlush(); await api('POST', '/api/note', { id, raw: '' }); await reload(); ONE.grp = oneTop(folder); oneStore('fo-one-grp', ONE.grp); ONE.sub = oneSeg(folder, 2); oneStore('fo-one-sub', ONE.sub); ONE.sec = folder; oneStore('fo-one-sec', folder); oneOpen(id); }
+  catch (e) { alert(e.message); }
+}
+async function oneAddGroup() {
+  const t = prompt('New topic name:'); if (!t || !t.trim()) return;
+  const g = t.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/^\/+|\/+$/g, '');
+  if (!g) return;
+  const existing = oneGroups(oneFolders()).find(x => x.g.toLowerCase() === g.toLowerCase());
+  if (existing) { ONE.grp = existing.g; oneStore('fo-one-grp', existing.g); ONE.sub = null; ONE.sec = null; oneDraw(); return; }
+  const f = ONE.lvls === 4 ? g + '/General/Overview' : g + '/General';
+  try { await oneFlush(); await api('POST', '/api/note', { id: f + '/Untitled page', raw: '' }); await reload(); ONE.grp = g; oneStore('fo-one-grp', g); ONE.sub = oneSeg(f, 2); oneStore('fo-one-sub', ONE.sub); ONE.sec = f; oneStore('fo-one-sec', f); oneOpen(f + '/Untitled page'); }
+  catch (e) { alert(e.message); }
+}
+async function oneAddSubtopic(topic) {
+  const t = prompt(topic ? `New subtopic inside "${topic}":` : 'New subtopic name:'); if (!t || !t.trim()) return;
+  const sub = (topic ? topic + '/' : '') + t.trim().replace(/[\\/:*?"<>|]/g, '-').replace(/^\/+|\/+$/g, '');
+  const existing = oneTopicSubs(oneFolders(), topic).find(x => x.s.toLowerCase() === sub.toLowerCase());
+  if (existing) { ONE.grp = oneTop(existing.s); oneStore('fo-one-grp', ONE.grp); ONE.sub = existing.s; oneStore('fo-one-sub', existing.s); ONE.sec = null; oneDraw(); return; }
+  const f = sub + '/General';
+  try { await oneFlush(); await api('POST', '/api/note', { id: f + '/Untitled page', raw: '' }); await reload(); ONE.grp = oneTop(f); oneStore('fo-one-grp', ONE.grp); ONE.sub = sub; oneStore('fo-one-sub', sub); ONE.sec = f; oneStore('fo-one-sec', f); oneOpen(f + '/Untitled page'); }
   catch (e) { alert(e.message); }
 }
 async function oneAddSection(parent) {
   const t = prompt(parent ? `New section inside "${parent}":` : 'New section name:'); if (!t || !t.trim()) return;
   const f = (parent ? parent + '/' : '') + t.trim().replace(/[\\:*?"<>|]/g, '-').replace(/^\/+|\/+$/g, '');
-  if (oneFolders().some(x => x.f.toLowerCase() === f.toLowerCase())) { ONE.sec = f; oneDraw(); return; }
-  try { await oneFlush(); await api('POST', '/api/note', { id: f + '/Untitled page', raw: '' }); await reload(); ONE.sec = f; oneStore('fo-one-sec', f); oneOpen(f + '/Untitled page'); }
+  const existing = oneFolders().find(x => x.f.toLowerCase() === f.toLowerCase());
+  if (existing) { ONE.grp = oneTop(existing.f); oneStore('fo-one-grp', ONE.grp); ONE.sub = oneSeg(existing.f, 2); oneStore('fo-one-sub', ONE.sub); ONE.sec = existing.f; oneStore('fo-one-sec', existing.f); oneDraw(); return; }
+  try { await oneFlush(); await api('POST', '/api/note', { id: f + '/Untitled page', raw: '' }); await reload(); ONE.grp = oneTop(f); oneStore('fo-one-grp', ONE.grp); ONE.sub = oneSeg(f, 2); oneStore('fo-one-sub', ONE.sub); ONE.sec = f; oneStore('fo-one-sec', f); oneOpen(f + '/Untitled page'); }
   catch (e) { alert(e.message); }
 }
 let oneSearchT;
 function oneSearch(q) {
   ONE.q = q.trim(); clearTimeout(oneSearchT);
-  if (!ONE.q) { ONE.hits = null; oneDraw(); return; }
+  if (!ONE.q) { ONE.hits = null; oneFollow(); oneDraw(); return; }
   const lq = ONE.q.toLowerCase(), my = ++ONE.seq;
   const local = notes.filter(n => n.title.toLowerCase().includes(lq) || n.tags.some(t => ('#' + t).toLowerCase().includes(lq)) || (hasContent(n) && n.content.toLowerCase().includes(lq)))
     .sort((a, b) => a.title.localeCompare(b.title)).map(n => ({ id: n.id, snip: '' }));
@@ -2468,6 +2590,41 @@ function oneSearch(q) {
     oneDraw();
   }, 160);
 }
+$('#oneGrpList').addEventListener('click', e => {
+  const d = e.target.closest('.one-grp'); if (!d) return;
+  ONE.grp = d.dataset.g; oneStore('fo-one-grp', ONE.grp); ONE.q = ''; $('#oq').value = '';
+  const fs = oneFolders();
+  if (ONE.lvls === 4) {
+    const subs = oneTopicSubs(fs, ONE.grp);
+    ONE.sub = (subs.find(x => x.s !== ONE.grp && x.k) || subs.find(x => x.k) || subs[0] || { s: ONE.grp }).s; oneStore('fo-one-sub', ONE.sub);
+    const secs = oneSubSecs(fs, ONE.sub);
+    ONE.sec = (secs.find(x => x.k) || secs[0] || { f: ONE.sub }).f; oneStore('fo-one-sec', ONE.sec);
+  } else {
+    const secs = oneGroupSecs(fs, ONE.grp);
+    ONE.sec = (secs.find(x => x.k) || secs[0] || { f: ONE.grp }).f; oneStore('fo-one-sec', ONE.sec);
+  }
+  oneDraw();
+  const first = onePages()[0]; if (first) oneOpen(first.id);
+});
+$('#oneGrpList').addEventListener('contextmenu', e => {
+  const d = e.target.closest('.one-grp'); if (!d || !LIVE) return; e.preventDefault();
+  const items = ONE.lvls === 4
+    ? [['New subtopic', () => oneAddSubtopic(d.dataset.g)], ['New section', () => oneAddSection(d.dataset.g)], ['New page', () => oneAddPage(d.dataset.g)]]
+    : [['New section', () => oneAddSection(d.dataset.g)], ['New page', () => oneAddPage(d.dataset.g)]];
+  oneMenu(e, items);
+});
+$('#oneSubList').addEventListener('click', e => {
+  const d = e.target.closest('.one-sub'); if (!d) return;
+  ONE.sub = d.dataset.s; oneStore('fo-one-sub', ONE.sub); ONE.q = ''; $('#oq').value = '';
+  const secs = oneSubSecs(oneFolders(), ONE.sub);
+  ONE.sec = (secs.find(x => x.k) || secs[0] || { f: ONE.sub }).f; oneStore('fo-one-sec', ONE.sec);
+  oneDraw();
+  const first = onePages()[0]; if (first) oneOpen(first.id);
+});
+$('#oneSubList').addEventListener('contextmenu', e => {
+  const d = e.target.closest('.one-sub'); if (!d || !LIVE) return; e.preventDefault();
+  oneMenu(e, [['New section', () => oneAddSection(d.dataset.s)], ['New page', () => oneAddPage(d.dataset.s)]]);
+});
 $('#oneSecList').addEventListener('click', e => {
   const d = e.target.closest('.one-sec'); if (!d) return;
   ONE.sec = d.dataset.f; oneStore('fo-one-sec', ONE.sec); ONE.q = ''; $('#oq').value = ''; oneDraw();
@@ -2496,7 +2653,13 @@ $('#oneNb').onclick = e => {
 $('#oneBtn').onclick = () => oneSetup(!ONE.on);
 $('#onTitle').onclick = () => { if (LIVE && ED.id && !ED.isNew) oneFlush().then(() => renameNote(ED.id)); };
 $('#onRead').onclick = () => oneFlush().then(() => { if (!ED.dirty) location.hash = noteHref(ED.id).slice(1); });
-if (LIVE) { $('#oneAddPg').style.display = ''; $('#oneAddSec').style.display = ''; $('#oneAddPg').onclick = () => oneAddPage(ONE.sec); $('#oneAddSec').onclick = () => oneAddSection(''); }
+if (LIVE) {
+  $('#oneAddPg').style.display = ''; $('#oneAddSec').style.display = ''; $('#oneAddGrp').style.display = ''; $('#oneAddSub').style.display = '';
+  $('#oneAddPg').onclick = () => oneAddPage(ONE.sec);
+  $('#oneAddSec').onclick = () => oneAddSection(ONE.lvls === 4 ? (ONE.sub || ONE.grp || '') : ONE.lvls === 3 ? (ONE.grp || '') : '');
+  $('#oneAddSub').onclick = () => oneAddSubtopic(ONE.grp || '');
+  $('#oneAddGrp').onclick = () => oneAddGroup();
+}
 document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'l') { e.preventDefault(); oneSetup(!ONE.on); }
   else if (ONE.on && (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'e') { e.preventDefault(); $('#oq').focus(); $('#oq').select(); }

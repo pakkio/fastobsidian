@@ -8,7 +8,7 @@ const saved = async (request, id) => (await (await api(request, 'GET', '/api/not
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#vname')).toHaveText(/fo-e2e-/);
-  await page.evaluate(() => localStorage.removeItem('fo-one-sec'));
+  await page.evaluate(() => { localStorage.removeItem('fo-one-grp'); localStorage.removeItem('fo-one-sub'); localStorage.removeItem('fo-one-sec'); });
   await page.click('#oneBtn');
   await expect(page.locator('body')).toHaveClass(/\bone\b/);
 });
@@ -63,4 +63,82 @@ test('search lists matching pages across sections', async ({ page }) => {
   await expect(page.locator('#onePgList')).toContainText('Zettelkasten');
   await page.keyboard.press('Escape');
   await expect(page.locator('#onePgH')).not.toHaveText('Search results');
+});
+
+test('nested folders switch OneNote layout to 3 levels (groups, sections, pages)', async ({ page, request }) => {
+  const created = ['Course/Calculus/Derivatives', 'Course/Linear Algebra/Matrices', 'Course/Syllabus'];
+  for (const id of created) await api(request, 'POST', '/api/note', { id, raw: '# ' + id.split('/').pop() });
+  try {
+    await page.reload();
+    await expect(page.locator('body')).toHaveClass(/\bone-3\b/);
+    await expect(page.locator('#oneGroups')).toBeVisible();
+    const grps = page.locator('#oneGrpList .one-grp');
+    await expect(grps.filter({ hasText: 'Course' })).toBeVisible();
+    await grps.filter({ hasText: 'Course' }).click();
+
+    const secs = page.locator('#oneSecList .one-sec');
+    await expect(secs.filter({ hasText: '(General)' })).toBeVisible();
+    await expect(secs.filter({ hasText: 'Calculus' })).toBeVisible();
+    await expect(secs.filter({ hasText: 'Linear Algebra' })).toBeVisible();
+
+    await secs.filter({ hasText: 'Linear Algebra' }).click();
+    await expect(page.locator('#onePgList .one-pg')).toContainText(['Matrices']);
+    await expect(page.locator('#onTitle')).toHaveText('Matrices');
+
+    // "+ Add section" in 3-level mode creates a section inside the selected group
+    page.once('dialog', d => d.accept('Topology'));
+    await page.click('#oneAddSec');
+    created.push('Course/Topology/Untitled page');
+    await expect(secs.filter({ hasText: 'Topology' })).toBeVisible();
+    await expect(page).toHaveURL(/#e\/Course(%2F|\/)Topology(%2F|\/)Untitled(%20| )page$/);
+  } finally {
+    for (const id of created) await api(request, 'DELETE', '/api/note?id=' + encodeURIComponent(id));
+  }
+});
+
+test('4-level folders show Topic -> Subtopic -> Section -> Page columns', async ({ page, request }) => {
+  const created = [
+    'Math/Calculus/Differentiation/Derivatives',
+    'Math/Calculus/Integration/Integrals',
+    'Math/Linear Algebra/Matrices/Determinants',
+    'Math/Syllabus',
+  ];
+  for (const id of created) await api(request, 'POST', '/api/note', { id, raw: '# ' + id.split('/').pop() });
+  try {
+    await page.reload();
+    await expect(page.locator('body')).toHaveClass(/\bone-4\b/);
+    await expect(page.locator('#oneGroups')).toBeVisible();
+    await expect(page.locator('#oneSubs')).toBeVisible();
+
+    await page.locator('#oneGrpList .one-grp', { hasText: 'Math' }).click();
+    const subs = page.locator('#oneSubList .one-sub');
+    await expect(subs.filter({ hasText: '(General)' })).toBeVisible();
+    await expect(subs.filter({ hasText: 'Calculus' })).toBeVisible();
+    await expect(subs.filter({ hasText: 'Linear Algebra' })).toBeVisible();
+
+    await subs.filter({ hasText: 'Calculus' }).click();
+    const secs = page.locator('#oneSecList .one-sec');
+    await expect(secs.filter({ hasText: 'Differentiation' })).toBeVisible();
+    await expect(secs.filter({ hasText: 'Integration' })).toBeVisible();
+
+    await secs.filter({ hasText: 'Integration' }).click();
+    await expect(page.locator('#onePgList .one-pg')).toContainText(['Integrals']);
+    await expect(page.locator('#onTitle')).toHaveText('Integrals');
+
+    // "+ Add section" in 4-level mode creates a section inside the selected subtopic
+    page.once('dialog', d => d.accept('Series'));
+    await page.click('#oneAddSec');
+    created.push('Math/Calculus/Series/Untitled page');
+    await expect(secs.filter({ hasText: 'Series' })).toBeVisible();
+    await expect(page).toHaveURL(/#e\/Math(%2F|\/)Calculus(%2F|\/)Series(%2F|\/)Untitled(%20| )page$/);
+
+    // "+ Add subtopic" creates a subtopic inside the selected topic
+    page.once('dialog', d => d.accept('Probability'));
+    await page.click('#oneAddSub');
+    created.push('Math/Probability/General/Untitled page');
+    await expect(subs.filter({ hasText: 'Probability' })).toBeVisible();
+    await expect(page).toHaveURL(/#e\/Math(%2F|\/)Probability(%2F|\/)General(%2F|\/)Untitled(%20| )page$/);
+  } finally {
+    for (const id of created) await api(request, 'DELETE', '/api/note?id=' + encodeURIComponent(id));
+  }
 });
